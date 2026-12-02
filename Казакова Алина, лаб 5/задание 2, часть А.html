@@ -1,0 +1,64 @@
+<head>
+    <title>Задание 2 (Часть А) — Вариант 8</title>
+</head>
+<body>
+    <h2>Задание 2, Часть А (Вариант 8)</h2>
+    <button onclick="calculateProduct()">Ввести массив и вычислить</button>
+    <p id="output"></p>
+
+    <script>
+        function calculateProduct() {
+            let n = parseInt(prompt("Введите количество элементов массива:"));
+            if (isNaN(n) || n <= 0) {
+                alert("Введите корректное натуральное число.");
+                return;
+            }
+
+            let arr = [];
+            for (let i = 0; i < n; i++) {
+                let val = parseFloat(prompt("Введите элемент массива №" + (i + 1) + ":"));
+                if (isNaN(val)) {
+                    alert("Некорректное число. Попробуйте заново.");
+                    return;
+                }
+                arr[i] = val;
+            }
+
+            let product = 1;
+            let count = 0;       
+            let found = false;   
+
+            for (let i = 0; i < arr.length; i++) {
+                if (Math.cos(arr[i]) < 0) {
+                    found = true;
+                    break; 
+                }
+                product *= arr[i];
+                count++;
+            }
+
+            let arrText = "[";
+            for (let i = 0; i < arr.length; i++) {
+                arrText += arr[i] + (i < arr.length - 1 ? ", " : "");
+            }
+            arrText += "]";
+
+            let output = document.getElementById("output");
+
+            if (!found) {
+                output.innerHTML =
+                    "Массив: " + arrText + "<br>" +
+                    "Элементов с отрицательным косинусом нет. Произведение всех элементов: <b>" + product + "</b>";
+            } else if (count === 0) {
+                output.innerHTML =
+                    "Массив: " + arrText + "<br>" +
+                    "Первый же элемент массива имеет отрицательный косинус (cos(" + arr[0] + ") < 0), элементов перед ним нет.";
+            } else {
+                output.innerHTML =
+                    "Массив: " + arrText + "<br>" +
+                    "Произведение элементов до первого элемента с отрицательным косинусом: <b>" + product + "</b>";
+            }
+        }
+    </script>
+</body>
+</html>

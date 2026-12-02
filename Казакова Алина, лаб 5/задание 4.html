@@ -1,0 +1,45 @@
+<head>
+    <title>Задание 4 — Вариант 8</title>
+</head>
+<body>
+    <h2>Задание 4 (Вариант 8): Общие слова в двух предложениях</h2>
+    <button onclick="findCommonWords()">Ввести предложения и посчитать</button>
+    <p id="output"></p>
+
+    <script>
+        function getWords(sentence) {
+            return sentence
+                .toLowerCase()
+                .replace(/[.,!?;:"'()—-]/g, " ") 
+                .trim()
+                .split(/\s+/)                    
+                .filter(word => word.length > 0);
+        }
+
+        function findCommonWords() {
+            let s1 = prompt("Введите первое предложение:");
+            if (s1 === null) return;
+
+            let s2 = prompt("Введите второе предложение:");
+            if (s2 === null) return;
+
+            let words1 = new Set(getWords(s1));
+            let words2 = new Set(getWords(s2));
+
+            let commonWords = [];
+            for (let word of words1) {
+                if (words2.has(word)) {
+                    commonWords.push(word);
+                }
+            }
+
+            let output = document.getElementById("output");
+            output.innerHTML =
+                "<b>Первое предложение:</b> " + s1 + "<br>" +
+                "<b>Второе предложение:</b> " + s2 + "<br><br>" +
+                "<b>Количество общих слов:</b> " + commonWords.length + "<br>" +
+                "<b>Совпадающие слова:</b> " + (commonWords.length > 0 ? commonWords.join(", ") : "нет");
+        }
+    </script>
+</body>
+</html>

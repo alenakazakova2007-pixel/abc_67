@@ -1,0 +1,58 @@
+<head>
+    <title>Задание 1 — Вариант 8</title>
+</head>
+<body>
+    <h2>Задание 1 (Вариант 8): Угадай число</h2>
+    <button onclick="startGame()">Начать игру</button>
+    <p id="result"></p>
+
+    <script>
+        function startGame() {
+            let min = 1;
+            let max = 100;
+            let attempts = []; 
+            let guessed = false;
+
+            alert("Задумайте целое число от 1 до 100.");
+
+            while (min <= max) {
+                let guess = Math.floor(Math.random() * (max - min + 1)) + min;
+
+                let answer = prompt(
+                    "Компьютер назвал число: " + guess + "\n" +
+                    "Ваше число больше (>), меньше (<) или равно (=)?"
+                );
+                if (answer === null) {
+                    document.getElementById("result").textContent = "Игра прервана пользователем.";
+                    return;
+                }
+
+                answer = answer.trim().toLowerCase();
+
+                if (answer === "=" || answer === "равно") {
+                    guessed = true;
+                    document.getElementById("result").innerHTML =
+                        "Компьютер угадал число: <b>" + guess + "</b><br>" +
+                        "Числа, сгенерированные перед угадыванием: <b>" +
+                        (attempts.length > 0 ? attempts.join(", ") : "нет (угадал с первой попытки)") +
+                        "</b>";
+                    break;
+                } else if (answer === ">" || answer === "больше") {
+                    attempts.push(guess);
+                    min = guess + 1;
+                } else if (answer === "<" || answer === "меньше") {
+                    attempts.push(guess);
+                    max = guess - 1;
+                } else {
+                    alert("Некорректный ввод! Введите '>', '<' или '='.");
+                }
+            }
+
+            if (!guessed) {
+                document.getElementById("result").textContent =
+                    "Вы дали противоречивые ответы — такого числа не существует.";
+            }
+        }
+    </script>
+</body>
+</html>

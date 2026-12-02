@@ -1,0 +1,69 @@
+<head>
+    <title>Задание 2 (Часть Б) — Вариант 8</title>
+</head>
+<body>
+    <h2>Задание 2, Часть Б (Вариант 8)</h2>
+    <p>Удаление элементов, модуль целой части которых — число, цифры которого образуют убывающую арифметическую прогрессию.</p>
+    <button onclick="runPartB()">Ввести массив и выполнить</button>
+    <p id="output"></p>
+
+    <script>
+        function isDecreasingProgression(num) {
+            let intPart = Math.trunc(Math.abs(num)); // Модуль целой части
+            let digits = String(intPart).split("").map(Number);
+
+            if (digits.length < 2) {
+                return false;
+            }
+
+            let diff = digits[1] - digits[0];
+
+            if (diff >= 0) {
+                return false;
+            }
+
+            for (let i = 2; i < digits.length; i++) {
+                if (digits[i] - digits[i - 1] !== diff) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function runPartB() {
+            let n = parseInt(prompt("Введите количество элементов массива:"));
+            if (isNaN(n) || n <= 0) {
+                alert("Введите корректное натуральное число.");
+                return;
+            }
+
+            let arr = [];
+            for (let i = 0; i < n; i++) {
+                let val = parseFloat(prompt("Введите действительное число №" + (i + 1) + ":"));
+                if (isNaN(val)) {
+                    alert("Некорректное число. Попробуйте заново.");
+                    return;
+                }
+                arr.push(val);
+            }
+
+            let originalText = "[" + arr.join(", ") + "]";
+
+            let resultArr = arr.filter(function(item) {
+                return !isDecreasingProgression(item);
+            });
+
+            for (let i = arr.length - 1; i >= 0; i--) {
+                if (isDecreasingProgression(arr[i])) {
+                    arr.splice(i, 1);
+                }
+            }
+
+            document.getElementById("output").innerHTML =
+                "<b>Исходный массив:</b> " + originalText + "<br><br>" +
+                "<b>Итоговый массив:</b> [" + resultArr.join(", ") + "]";
+        }
+    </script>
+</body>
+</html>
