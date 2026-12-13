@@ -1,0 +1,147 @@
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вариант 8 — Заявка на получение кредита</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Заявка на получение кредита в банке</h1>
+
+    <form id="creditForm" novalidate>
+      <fieldset>
+        <legend>Личные данные заёмщика</legend>
+
+        <div class="form-row">
+          <label for="fullName">ФИО полностью: *</label>
+          <div class="field-wrapper">
+            <input type="text" id="fullName" name="fullName" placeholder="Иванов Иван Иванович">
+            <span class="error-message" id="fullNameError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="birthDate">Дата рождения: *</label>
+          <div class="field-wrapper">
+            <input type="date" id="birthDate" name="birthDate">
+            <span class="error-message" id="birthDateError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Контактный телефон: *</label>
+          <div class="field-wrapper">
+            <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67">
+            <span class="error-message" id="phoneError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Электронная почта: *</label>
+          <div class="field-wrapper">
+            <input type="email" id="email" name="email" placeholder="example@mail.ru">
+            <span class="error-message" id="emailError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="city">Город проживания: *</label>
+          <div class="field-wrapper">
+            <input type="text" id="city" name="city" placeholder="Красноярск">
+            <span class="error-message" id="cityError"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Параметры кредита и занятость</legend>
+
+        <div class="form-row">
+          <label for="purpose">Цель кредитования:</label>
+          <div class="field-wrapper">
+            <select id="purpose" name="purpose">
+              <option value="Наличные на любые цели">Наличные на любые цели</option>
+              <option value="Ремонт квартиры или дома">Ремонт квартиры или дома</option>
+              <option value="Оплата обучения">Оплата обучения</option>
+              <option value="Автокредит">Автокредит</option>
+              <option value="Рефинансирование кредитов">Рефинансирование кредитов</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="amount">Сумма кредита (руб.): *</label>
+          <div class="field-wrapper">
+            <input type="number" id="amount" name="amount" placeholder="От 10 000 до 10 000 000">
+            <span class="error-message" id="amountError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="term">Срок кредита (лет): <output id="termOutput">3</output></label>
+          <div class="field-wrapper">
+            <input type="range" id="term" name="term" min="1" max="30" value="3">
+            <span class="error-message" id="termError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="income">Ежемесячный доход (руб.): *</label>
+          <div class="field-wrapper">
+            <input type="number" id="income" name="income" placeholder="Например, 65000">
+            <span class="error-message" id="incomeError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Тип занятости:</label>
+          <div class="radio-group">
+            <input type="radio" id="staff" name="employment" value="Работа по найму" checked>
+            <label for="staff" class="inline-label">Работа по найму</label>
+
+            <input type="radio" id="ip" name="employment" value="ИП / Самозанятый">
+            <label for="ip" class="inline-label">ИП / Самозанятый</label>
+
+            <input type="radio" id="pension" name="employment" value="Пенсионер">
+            <label for="pension" class="inline-label">Пенсионер</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="document">Скан паспорта или 2-НДФЛ: *</label>
+          <div class="field-wrapper">
+            <input type="file" id="document" name="document" accept=".pdf,.jpg,.jpeg,.png">
+            <span class="error-message" id="documentError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="extraInfo">Дополнительная информация:</label>
+          <div class="field-wrapper">
+            <textarea id="extraInfo" name="extraInfo" rows="3" placeholder="Комментарий к заявке (необязательно)"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Согласие на обработку данных</legend>
+        <div class="checkbox-row">
+          <input type="checkbox" id="agreement" name="agreement">
+          <label for="agreement" class="always-visible">
+            Я подтверждаю достоверность данных и согласен на проверку кредитной истории *
+          </label>
+        </div>
+        <span class="error-message" id="agreementError"></span>
+      </fieldset>
+
+      <div class="buttons">
+        <button type="submit" class="btn-submit">Отправить заявку</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Очистить форму</button>
+      </div>
+    </form>
+
+    <div id="resultBlock" class="result-block" hidden></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
